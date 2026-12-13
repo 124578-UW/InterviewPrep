@@ -1,21 +1,9 @@
 # InterviewPrep
 
-My data science interview prep, built up one session at a time: SQL practice, core DS concepts, book notes, and role-specific prep.
+Worked problems and notes on SQL, statistics, machine learning and applied data science.
 
-## Layout
-
-| Folder | What's in it |
+| Section | Contents |
 |---|---|
-| [`sql-practice/`](sql-practice/) | SQL problems by pattern (CTEs, self-joins, window functions, gaps and islands) |
-| [`concepts/`](concepts/) | Statistics, ML, causal inference, forecasting, optimization, GenAI |
-| [`books/`](books/) | Notes from DS books I'm reading |
-| [`companies/`](companies/) | Prep tailored to specific roles |
-| [`log/`](log/) | Daily study log |
-
-## How this repo grows
-
-After each study session I log what I learned with Claude Code (`/learn`). Claude writes it up in the right folder, adds practice problems where useful, and commits. My own answers and explanations stay in my words; Claude's review notes are marked separately.
-
-## Progress
-
-See [`log/`](log/) for the day-by-day record.
+| [`sql-practice/`](sql-practice/) | SQL problems by pattern, with solutions and reasoning |
+| [`concepts/`](concepts/) | Notes on statistics, ML, causal inference, forecasting, optimization and GenAI |
+| [`books/`](books/) | Chapter notes from data science books |

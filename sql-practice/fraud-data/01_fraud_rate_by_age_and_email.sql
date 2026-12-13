@@ -22,8 +22,57 @@ Follow-up to think about: in which age group is free email the biggest multiplie
 
 -- my answer
 
+SELECT
+    customer_age,
+
+    COUNT(*) AS applications,
+
+    SUM(CASE
+        WHEN fraud_bool = 1 THEN 1
+        ELSE 0
+    END) AS frauds,
+
+    ROUND(
+        100.0 * SUM(CASE WHEN fraud_bool = 1 THEN 1 ELSE 0 END)
+        / COUNT(*),
+        2
+    ) AS fraud_rate_pct,
+
+    ROUND(
+        100.0 * SUM(CASE
+            WHEN email_is_free = 1 AND fraud_bool = 1 THEN 1
+            ELSE 0
+        END)
+        / NULLIF(SUM(CASE
+            WHEN email_is_free = 1 THEN 1
+            ELSE 0
+        END), 0),
+        2
+    ) AS free_email_rate_pct,
+
+    ROUND(
+        100.0 * SUM(CASE
+            WHEN email_is_free = 0 AND fraud_bool = 1 THEN 1
+            ELSE 0
+        END)
+        / NULLIF(SUM(CASE
+            WHEN email_is_free = 0 THEN 1
+            ELSE 0
+        END), 0),
+        2
+    ) AS paid_email_rate_pct
+
+FROM applications
+
+GROUP BY customer_age
+
+HAVING COUNT(*) >= 1000
+
+ORDER BY fraud_rate_pct DESC;
 
 -- my explanation
 /*
-
+One pass over the table, grouped by age. Each rate is a conditional count of frauds divided by a
+conditional count of applications in the same slice. NULLIF guards against dividing by zero if an
+age group has no free or no paid emails. HAVING filters groups after aggregation, which WHERE cannot do.
 */
