@@ -13,4 +13,4 @@ Fraud detection across account opening, account takeover and identity risk. Eval
 - [ ] SQL for fraud: velocity windows, shared-attribute graphs
 
 ## Portfolio project
-Separate repo, linked here once created.
+[account-opening-fraud](https://github.com/124578-UW/account-opening-fraud) (private while in progress).
