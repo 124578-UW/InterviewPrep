@@ -9,6 +9,9 @@ Organized by pattern. Each file: the problem, my answer, my explanation.
 - [x] Window functions, part 1 (`CTE/Window functions/`)
 - [ ] Gaps and islands (started, `CTE/gaps and islands/`)
 
+## In progress
+- [ ] Fraud data set (`fraud-data/`): 3 medium problems on real data
+
 ## Next
 - [ ] Window frames: running totals, moving averages (`ROWS BETWEEN`)
 - [ ] `LAG` / `LEAD`: period-over-period change, retention
